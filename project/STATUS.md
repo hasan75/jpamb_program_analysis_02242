@@ -4,12 +4,14 @@ Checklist of the build steps in `WORKFLOW.md` §3 (order from `DECISIONS.md` D9)
 Claude updates this at the end of every session: tick what's done, add a short
 note, and keep "Next" current.
 
-Last updated: 2026-11-25 (step 8)
+Last updated: 2026-11-28 (P5 length)
 
-**Next:** P5. Upload `paper/` to Overleaf for a real page count, then apply
-the cuts below as needed (all sections drafted; no `\todo` left).
+**Next:** P5 final checks only (`results-checker`, `paper-reviewer`) if the
+user asks; the paper text is otherwise final. Length is settled: no more cuts.
 
-### Length (estimate 2026-11-25: ~13-13.5 p, limit 11 p incl. references)
+### Length: ACCEPTED at 13 p (user, 2026-11-28)
+2026-11-28: Overleaf gives **13 p incl. references** after cuts 1-5; the user
+accepts this length. No further cuts; cuts 6-12 below are not applied.
 Overleaf 2026-11-25: **13 p incl. references**, without a contribution table.
 The 14 references are cited and needed; trim the body, not the bibliography.
 PPPA'24/'25 papers run 9-14 p (median 11) with 3-22 references (median 7.5),
@@ -258,7 +260,22 @@ termination argument, or §3 (rubric rows).
     construct, conclusion, external) drafted, reviewed (major revisions) and
     revised; §1 Introduction complete. `results-checker` run on the whole
     paper. Open: Abstract, Conclusion.
-- [ ] **P5. Final pass** (`paper-reviewer` + `results-checker`, ≤ 11 pages, no `\todo{}`)
+- [ ] **P5. Final pass** (`paper-reviewer` + `results-checker`, no `\todo{}`)
+  - 2026-11-28: length done: 13 p incl. references in Overleaf, accepted by
+    the user (D3); no `\todo` left. Not yet run: final `results-checker` and
+    `paper-reviewer` pass on the whole paper (the user does these).
+  - 2026-11-28: checked against the course guide "How to Write a Good Paper";
+    structure matches it. Applied: §1 Innovation states the hypothesis after
+    "In this paper" and refers to Fig. 1 (`fig:pipeline`); §6 opens with a
+    one-sentence summary; §5 Implementation cut to two paragraphs (375 to 342
+    words, no content lost). Not done: stating the claimed grading rows
+    (skipped by the user; D2 still PENDING). Recompile in Overleaf to confirm
+    13 p.
+  - 2026-11-28: active-voice pass (Orwell's rules, course guide "use we"):
+    11 passives rewritten as "we …" or with the rule/precondition as subject,
+    in the abstract and §4 (sites, precondition, R1, budget, validation,
+    inputs). Same meaning, same length. Passives where the doer does not
+    matter ("ties are broken") are kept.
 
 ## Open questions
 

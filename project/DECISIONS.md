@@ -8,7 +8,7 @@ Status values: **DECIDED** (final), **PROVISIONAL** (Claude's recommended
 default, in use until the user confirms or changes it), **PENDING** (open,
 do not build anything that depends on it).
 
-Last updated: 2026-11-25
+Last updated: 2026-11-28
 
 ---
 
@@ -34,7 +34,9 @@ items, and treat the loop rule (D6.3) and the time budget (D11) as extras.
 ### D3. Deadline and length
 **DECIDED.** Paper deadline 29 Nov 2026 (fixed). Presentation 6 Dec 2026.
 Paper length 10–11 pages (acmart `acmsmall`, as in the proposal), **including
-references and any appendix**.
+references and any appendix**. Revised 2026-11-28 (user): the final length of
+**13 pages including references** (Overleaf, after cuts 1–5 in `STATUS.md`)
+is accepted; no further cuts.
 
 ### D4. Build environment
 **DECIDED.** Docker, for `uv run jpamb build`.

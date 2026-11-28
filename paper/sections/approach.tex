@@ -46,7 +46,7 @@ instructions by the abstract state before them:
   \item an array access is always uncertain, since no domain tracks array
     lengths.
 \end{itemize}
-Instructions are mapped to source lines (\cref{sec:implementation}). A site is
+We map instructions to source lines (\cref{sec:implementation}). A site is
 \emph{uncertain} if its line, or for a condition spanning several lines the
 first line of its statement, contains an uncertain instruction; two sites on
 one line therefore share one flag, and a condition that reads an array element
@@ -72,8 +72,8 @@ the rules (\cref{sec:threats}).
 Every operand of a rewritten comparison must be a \emph{pure} \texttt{int}
 expression: \texttt{int} literals, \texttt{int} local variables and parameters,
 unary and binary arithmetic and bitwise operators, the length of a local array,
-and an element of a local \texttt{int[]}. Method calls, increments,
-assignments, casts, fields and other types are excluded, so evaluating an
+and an element of a local \texttt{int[]}. The precondition excludes method
+calls, increments, assignments, casts, fields and other types, so evaluating an
 operand has no side effect and evaluating it twice gives the same value. Pure
 operands can still throw (division by zero, an index out of bounds, a null
 array), so the rules keep the order in which operands are evaluated, or require
@@ -108,10 +108,10 @@ R2-split & \texttt{a != b} $\to$ \texttt{(a < b || a > b)};\newline
 \end{table}
 
 \paragraph{R1: branch inversion with swap}
-The condition is negated and the two branches are exchanged; a missing
+R1 negates the condition and exchanges the two branches; a missing
 \texttt{else} becomes an empty block, and both branches get braces so that an
-\texttt{else if} chain or a dangling \texttt{else} keeps its meaning. The
-negation is written out by De Morgan's laws down to negated comparisons
+\texttt{else if} chain or a dangling \texttt{else} keeps its meaning. R1
+pushes the negation by De Morgan's laws down to negated comparisons
 (\texttt{x > 0} becomes \texttt{x <= 0}). Since $\lnot(a \land b) = \lnot a \lor
 \lnot b$ and both forms evaluate $a$ first and $b$ only when $a$ does not decide
 the result, the variant evaluates the same operands in the same order, so it
@@ -134,8 +134,8 @@ evaluation gives the same values.
 
 \subsection{Selection Under a Shared Budget}
 \label{sec:selection}
-A strategy orders all eligible sites; with a \emph{rewrite budget} $N$, the
-first $N$ sites in that order are rewritten. $N$ is shared by the whole
+A strategy orders all eligible sites; with a \emph{rewrite budget} $N$, we
+rewrite the first $N$ sites in that order. $N$ is shared by the whole
 benchmark and is a fixed fraction of the eligible sites: a shared budget lets a
 strategy choose between methods, which is where guidance can matter, whereas
 with a per-method budget every strategy would rewrite nearly the same sites.
@@ -161,14 +161,14 @@ comes from where they rewrite.
 \subsection{Validating Variants}
 \label{sec:validation}
 The rules carry an equivalence argument, but the argument, the precondition
-check and the rewriter can each be wrong. Every variant is therefore compiled
-and tested before it is analyzed. A variant is \emph{valid} if it compiles and,
+check and the rewriter can each be wrong. We therefore compile and test every
+variant before analyzing it. A variant is \emph{valid} if it compiles and,
 on every test input, gives the same outcome as the original and, when the
-outcome is normal termination, the same return value. Variants that fail are
-discarded; variants whose bytecode equals the original's are flagged, because
-they cannot expose an inconsistency.
+outcome is normal termination, the same return value. We discard variants that
+fail and flag those whose bytecode equals the original's, because they cannot
+expose an inconsistency.
 
-Test inputs are synthesized per method, up to a fixed cap and in priority order
+We synthesize test inputs per method, up to a fixed cap and in priority order
 so that the cap cuts the least informative ones: (1) the inputs of the
 method's annotated cases; (2) for each parameter, the bounds of its interval at
 each branch and division site and their neighbors, the constants compared
@@ -176,7 +176,7 @@ anywhere in the method $\pm1$, and $0$, $\pm1$ and the 32-bit extremes, varying
 one parameter at a time from each case input and from all zeros; (3) integer
 literals of the method $\pm1$, array-initializer lengths, and their
 complements and shifts by other literals; and (4) random values. Tiers (2)--(4)
-apply to integer parameters; methods with other parameters are tested on their
+apply to integer parameters; we test methods with other parameters on their
 case inputs, plus non-negative single-element arrays and bit strings for the
 benchmark's random-input object where the input parser allows. The inputs aim
 to make each rewritten condition both true and false and to hit the boundaries

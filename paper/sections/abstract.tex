@@ -4,11 +4,11 @@
 The answers of a static analyzer can depend on how equivalent code is written,
 and rewriting a program without changing its behavior tests this without
 ground truth. For analyzers that predict a set of possible outcomes per method,
-it is open where such rewrites should be placed. We ask whether the abstract
+it is open where to place such rewrites. We ask whether the abstract
 state of a fixed interval analysis, the guide, can select better rewrite
-sites than random or syntax-based selection: sites where the guide is uncertain are rewritten first,
-using four rules on integer conditions, and every variant is compiled and
-tested on synthesized inputs. We compare guided, random and syntax-based
+sites than random or syntax-based selection: we rewrite sites where the guide
+is uncertain first, using four rules on integer conditions, and compile and
+test every variant on synthesized inputs. We compare guided, random and syntax-based
 selection under the same budget on three abstract interpreters for JPAMB,
 \NumMethods{} methods with \NumSites{} eligible sites, over \NumSeeds{} seeds.
 All \NumValid{} variants are valid, and the inputs reject

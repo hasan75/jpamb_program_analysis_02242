@@ -55,15 +55,16 @@ depend on runtime inputs. No existing technique therefore says where to place
 a behavior-preserving rewrite for such analyzers (\cref{sec:related}).
 
 \paragraph{Innovation}
-We ask: \emph{can the abstract state computed by a fixed interval analysis select
-semantics-preserving rewrite sites that reveal inconsistencies in a static
-analyzer more efficiently than random or syntax-based selection?} The
+In this paper, we test the hypothesis that \emph{the abstract state computed by
+a fixed interval analysis selects semantics-preserving rewrite sites that reveal
+inconsistencies in a static analyzer more efficiently than random or
+syntax-based selection}. The
 intuition is that a rewrite can only change an answer where the analyzer's
 precision depends on the form of the code. Where a fixed interval analysis,
 the \emph{guide}, already decides a branch, a rewritten condition should be
 decided the same way; where the guide is uncertain, the analyzer may be too.
 We therefore mark sites as \emph{uncertain} from the guide's abstract state and
-spend a fixed rewrite budget on them first. The guide's abstract states, not an
+spend a fixed rewrite budget on them first (\cref{fig:pipeline}). The guide's abstract states, not an
 analyzer's reported warnings, mark the sites, so the approach applies to
 analyzers that predict sets of outcomes rather than lists of warnings.
 
