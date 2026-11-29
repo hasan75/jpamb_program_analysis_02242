@@ -5,23 +5,21 @@
 \paragraph{Internal and conclusion validity}
 A wrong rewrite could create a spurious inconsistency. Each rule has an
 equivalence argument and a syntactic precondition, and every variant passed
-testing; this is evidence, not a proof, and \cref{sec:rq3} gives its limits.
+testing; this is evidence, not a proof (\cref{sec:rq3}).
 Methods with non-integer parameters are tested only on their case inputs and
-simple array and random-object inputs. The guide and \texttt{static-interval}
-coincide, and all three analyzers share one implementation, which could only
-favor \texttt{guided}. The tests compare \NumSeeds{} runs per strategy whose
-orders differ only by the seed over a fixed pool of \Pool{} inconsistencies,
-with many ties; the $p$-values describe these runs, and the guided results are
-largely fixed by construction (\cref{sec:rq1}).
+simple array and random-object inputs. The guide is \texttt{static-interval}
+itself and all three analyzers share one implementation; both can only favor
+\texttt{guided}, which still loses. The tests compare \NumSeeds{} seeded orders
+per strategy over a fixed pool of \Pool{} inconsistencies, with many ties, so
+the $p$-values describe these orders, not programs in general
+(\cref{sec:rq1}).
 
 \paragraph{Construct validity}
 A distinct inconsistency (\cref{sec:inconsistency}) counts the same change of
 outcome set by the same rule in one method once, which may merge different
-causes or split one cause over several methods. The per-line uncertainty
-flag and the always uncertain array accesses (\cref{sec:sites}) make
-\texttt{guided-strict} partly syntactic; \texttt{guided-strict} was defined
-after counting candidates and \texttt{settled} after seeing the pool, so
-neither is evidence for the technique.
+causes or split one cause over several methods. \texttt{guided-strict} was
+defined after counting candidates and \texttt{settled} after seeing the pool,
+so neither is evidence for the technique.
 
 \paragraph{External validity}
 JPAMB consists of micro-benchmarks, the rules cover only \texttt{int}

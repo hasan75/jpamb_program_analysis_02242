@@ -15,8 +15,5 @@ replaces the byte range of one syntax node. A small Java harness loads the
 original and each variant in its own class loader inside one long-running
 container and runs every input on both. Each analyzer runs once on every
 original and valid variant, and the strategies' orders are replayed against
-these outcome sets for every seed and budget; a script generates every number
-and table in the evaluation from the stored results.\footnote{The
-analyzers are in \texttt{solutions/static}, the site finder, rules, selection
-and validation in \texttt{solutions/metamorphic}, and the experiment scripts in
-\texttt{experiments/} of the project repository.}
+these outcome sets for every seed and budget; scripts in
+\texttt{experiments/} generate every number and table in the evaluation.

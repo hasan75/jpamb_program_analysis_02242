@@ -21,26 +21,23 @@ stage (RQ2), and whether the variants can be trusted (RQ3).
 The subjects are \NumMethods{} JPAMB methods: \NumMethodsOrig{} from the
 benchmark and \NumGuardsMethods{} methods (\NumGuardsCases{} annotated cases)
 in a new class, \texttt{Guards}, written before any RQ1 measurement in five
-patterns fixed in advance: guarded division, range checks before array
-accesses, branches an analysis can decide, assertions on facts from an earlier
-branch, and else-if chains used after the merge. Since we wrote them
-ourselves, every RQ1 result is also reported without them.
+patterns fixed in advance (guarded division, range checks before array
+accesses, decidable branches, assertions on earlier branches, else-if chains).
+Since we wrote them ourselves, we also report RQ1 without them.
 
 There are \NumSites{} eligible sites in \NumSiteMethods{} methods
 (\NumSitesNoGuards{} without \texttt{Guards}). \NumUncertain{}
 (\UncertainPercent\%) are candidates for \texttt{guided}, \NumStrict{} of them
 also strict candidates; \NumSettled{} are settled and \NumNoState{} have no
-guide state. The share of candidates is high because many conditions compare
-unconstrained parameters. The budget is $N=\BudgetHalf$ (50\% of the eligible
-sites) or $N=\BudgetQuarter$ (25\%), and $N=\BudgetHalfNoGuards$ or
-$N=\BudgetQuarterNoGuards$ without \texttt{Guards}, with \NumSeeds{} seeds per
-strategy. The measure is the number of distinct inconsistencies per run,
-summed over the three analyzers; the tests use the sum because
-\texttt{static-interval} has none, and \cref{tab:rq1} gives per-analyzer means. We
-compare strategies with a two-sided Mann--Whitney U test and the
-Vargha--Delaney effect size $\hat{A}_{12}$, the probability that a \emph{run}
-(one strategy, budget and seed) of the first strategy finds more than a run
-of the second, ties counted half. All runs used one machine: \Machine.
+guide state. The budget is 50\% ($N=\BudgetHalf$) or 25\%
+($N=\BudgetQuarter$) of the eligible sites, with \NumSeeds{} seeds per
+strategy. The measure is the number of distinct inconsistencies per
+\emph{run} (one strategy, budget and seed), summed over the three analyzers;
+we test the sum, since the per-analyzer counts are tiny (\texttt{static-interval}
+has none), and \cref{tab:rq1} gives per-analyzer means. We compare strategies
+with a two-sided Mann--Whitney U test and the Vargha--Delaney effect size
+$\hat{A}_{12}$, the probability that a run of the first strategy finds more
+than a run of the second, ties counted half. All runs used one machine: \Machine.
 
 \subsection{RQ1: Effectiveness}
 \label{sec:rq1}
@@ -48,12 +45,11 @@ Rewriting \emph{every} eligible site yields the \emph{pool}, the
 inconsistencies any strategy can find: only \Pool{} distinct ones (\PoolSign{} for
 \texttt{static-sign}, \PoolSignNarrow{} for \texttt{static-sign-narrow},
 \PoolInterval{} for \texttt{static-interval}), from \NumInconsistentVariants{}
-of the \NumValid{} variants, all from R2-strict; without \texttt{Guards}, the
-pool is \PoolNoGuards{}. RQ1 therefore asks whether a strategy reaches these
+of the \NumValid{} variants, all from R2-strict. RQ1 therefore asks whether a strategy reaches these
 few sites within its budget.
 
 \begin{table}[t]
-\caption{RQ1: distinct inconsistencies per run at the 50\% budget, mean
+\caption{RQ1: distinct inconsistencies per run on all \NumSites{} sites at the 50\% budget, mean
 (population standard deviation) over \NumSeeds{} seeds, per analyzer and in total, with
 the Mann--Whitney $p$ and $\hat{A}_{12}$ of the total against
 \texttt{random}. $^\dagger$Exploratory, defined after the pool was known.}
@@ -62,23 +58,29 @@ the Mann--Whitney $p$ and $\hat{A}_{12}$ of the total against
 \input{generated/tab-rq1}
 \end{table}
 
-\Cref{tab:rq1} gives the result. The main strategy,
-\texttt{guided}, and its sensitivity variant \texttt{guided-strict} find
-\emph{fewer} inconsistencies than \texttt{random} in every setting. At $N=\BudgetHalf$,
+\Cref{tab:rq1} gives the result. The main strategy, \texttt{guided}, and
+\texttt{guided-strict} find \emph{fewer} inconsistencies than \texttt{random}
+at every budget. At $N=\BudgetHalf$,
 \texttt{guided} finds \MeanGuidedHalf{} on average, against \MeanRandomHalf{}
 for \texttt{random} (\PGuidedRandomHalf, $\hat{A}_{12}=\AGuidedRandomHalf$) and
-\MeanSyntaxHalf{} for \texttt{syntax} (\PGuidedSyntaxHalf); at
-$N=\BudgetQuarter$ and without \texttt{Guards} the direction against
-\texttt{random} is the same. Of the planned tests (two guided strategies
-against two baselines in four settings), the \NumPlannedTests{} that can be
-computed have a largest $p$ of \MaxPlannedP{}, below the Bonferroni threshold
-of \BonferroniAlpha{}; in the \NumPlannedNoTest{} others, without
-\texttt{Guards} at $N=\BudgetQuarterNoGuards$, \texttt{syntax} finds none
-either. These results are largely fixed by construction. Because $N$ is
-smaller than the number of candidates, \texttt{guided} never reaches a settled
-site, and \NumInconsistentSitesSettled{} of the \NumInconsistentVariants{}
-sites that produce an inconsistency are settled; \PoolFromSettledOnly{} of the
-\Pool{} distinct inconsistencies come from no uncertain site.
+\MeanSyntaxHalf{} for \texttt{syntax} (\PGuidedSyntaxHalf). Without
+\texttt{Guards} (\NumSitesNoGuards{} sites, $N=\BudgetHalfNoGuards$, pool
+\PoolNoGuards{}), \texttt{guided} finds \MeanGuidedHalfNoGuards{} against
+\MeanRandomHalfNoGuards{} for \texttt{random} (\PGuidedRandomHalfNoGuards) and
+\MeanSyntaxHalfNoGuards{} for \texttt{syntax}. At the 25\% budget
+($N=\BudgetQuarter$; $N=\BudgetQuarterNoGuards$ without \texttt{Guards}),
+\texttt{guided} finds \MeanGuidedQuarter{} and \MeanGuidedQuarterNoGuards{},
+\texttt{random} \MeanRandomQuarter{} and \MeanRandomQuarterNoGuards{}, and
+\texttt{syntax} \MeanSyntaxQuarter{} and \MeanSyntaxQuarterNoGuards{}. Of the
+planned tests (two guided strategies against two baselines in these four
+settings), the \NumPlannedTests{} that can be computed have $p\le\MaxPlannedP{}$,
+below the Bonferroni threshold \BonferroniAlpha{}; the other
+\NumPlannedNoTest{} cannot be computed, since all three strategies find none.
+Because $N$ is smaller than the number of candidates, \texttt{guided} never
+reaches a settled site; \NumInconsistentSitesSettled{} of the
+\NumInconsistentVariants{} inconsistent variants are at settled sites, and
+\PoolFromSettledOnly{} of the \Pool{} distinct inconsistencies arise only
+there, so \texttt{guided} can find at most one.
 
 \emph{Answer to RQ1: no. Choosing uncertain sites first finds fewer distinct
 inconsistencies than random selection in all four settings, and fewer than
@@ -91,15 +93,15 @@ every budget, every run finds the whole pool by construction (\MeanSettledHalf{}
 
 \subsection{RQ2: Cost}
 \label{sec:rq2}
-One complete run of the pipeline, which reproduces the stored sites,
+One complete execution of the pipeline, which reproduces the stored sites,
 selections, validation results and outcome sets exactly, takes
-\CostTotal{}\,s. Validation dominates with \CostValidation{}\,s. The guide's
-states take \CostExport{}\,s, site finding and selection \CostSites{}\,s and
+\CostTotal{}\,s. Validation dominates with \CostValidation{}\,s. Computing the
+guide's states takes \CostExport{}\,s, site finding and selection \CostSites{}\,s and
 \CostSelection{}\,s, and analyzing every original and variant with all three
-analyzers \CostAnalysis{}\,s. Since guidance is negligible, every strategy
-would validate about the same number of variants under a time budget (equal
-wall-clock time, guide included), so that comparison and the time to the first
-inconsistency reduce to the order comparison of RQ1.
+analyzers \CostAnalysis{}\,s. Guidance is negligible, so under a \emph{time
+budget} (equal wall-clock time, guide included) every strategy validates about
+as many variants; comparing by time, or by time to the first inconsistency,
+reduces to the order comparison of RQ1.
 
 \emph{Answer to RQ2: guidance costs \CostExport{}\,s of \CostTotal{}\,s;
 validating the variants dominates the cost.}
@@ -107,19 +109,17 @@ validating the variants dominates the cost.}
 \subsection{RQ3: Validity of Variants}
 \label{sec:rq3}
 All \NumCompile{} variants compile and agree with their originals on every
-input, so testing discards \NumDiscarded{}, and \NumBytecodeIdentical{} have
-the original's bytecode. To check that the inputs could have exposed a wrong rewrite, we
-validated deliberately wrong ones: off-by-one or opposite operators for R2,
-and negation without swapping the branches for R1. Of the \NumMutants{}
-mutants, \NumMutantsEquivalent{} are equivalent to the original on all inputs
-(for example, an off-by-one at a boundary the operand never reaches), each
-with a written argument; testing rejects \NumMutantsKilled{} of the other
-\NumMutantsNonEquivalent{}. The \NumMutantsSurvived{} survivors need
-coordinated values in two or three parameters, which one-at-a-time synthesis
-does not produce. For conditions on parameters the method never assigns, the
-inputs make the original condition take both values at entry for
-\NumCondBoth{} variants and only one for \NumCondOne{}; the other
-\NumCondUnknown{} are not measured.
+test input, so testing discards \NumDiscarded{}, and \NumBytecodeIdentical{} have
+the original's bytecode. To check that the inputs could expose a wrong
+rewrite, we validated \NumMutants{} wrong rewrites (off-by-one or
+opposite operators for R2, negation without swapping for R1).
+\NumMutantsEquivalent{} are equivalent on all inputs, each with a written
+argument; testing rejects \NumMutantsKilled{} of the other
+\NumMutantsNonEquivalent{}, and the survivors need coordinated values in
+several parameters. Where the condition reads only parameters the method has
+not reassigned, the inputs make it both true and false at entry in
+\NumCondBoth{} variants and one value only in \NumCondOne{}; for the other
+\NumCondUnknown{} this is not measured.
 
 \emph{Answer to RQ3: every variant passed, and the inputs reject all but
 \NumMutantsSurvived{} non-equivalent wrong rewrites; the evidence is weaker for
@@ -131,7 +131,7 @@ methods with non-integer parameters (\cref{sec:threats}).}
 share one cause: the sign domain abstracts the constant $0$ exactly, to
 $\{0\}$, but $1$ to $\{+\}$ and $-1$ to $\{-\}$. A value in $\{+\}$ compared
 with $\{0\}$ by \texttt{>} is always greater; compared with $\{+\}$ by
-\texttt{>=}, it may not be, since the domain cannot tell $1$ from $2$. All
+\texttt{>=}, the result is unknown, since the domain cannot tell $1$ from $2$. All
 \NumInconsistentSitesCrossZero{} sites are among the \NumStrictCrossZero{}
 R2-strict sites whose literal changes to or from $0$.
 
@@ -149,10 +149,9 @@ non-termination ($\ast$).}
 R2-strict variant loops on \texttt{i >= 1}. Both sign analyzers know
 $i\in\{+\}$. In the original the loop condition is always true, the assertion
 is unreachable, and the prediction is $\{\ast\}$; in the variant the
-condition may be false and an assertion error is added. \texttt{Loops.neverDivides} is the same with a
-division by zero. The interval guide knows $i\in[1,1]$ and decides both
-forms, so the site is settled and \texttt{guided} never reaches it within the
-budget. \Cref{sec:overview} shows the same effect in a guard.
+condition may be false and an assertion error is added. The interval guide
+knows $i\in[1,1]$ and decides both forms, so the site is settled and
+\texttt{guided} never reaches it.
 
 This is why the hypothesis behind guidance (\cref{sec:sites}) fails here.
 The guide represents every constant exactly, the sign domain only $0$. An
@@ -164,12 +163,8 @@ for all analyzers in both forms; only
 produces an inconsistency.
 
 The other rules change no outcome set on JPAMB. Both domains refine the two
-operands of a comparison alike, whichever side they are on and whichever edge
-is taken, so swapping operands or inverting a branch gives the same edge
-states. Splitting \texttt{x != y} gives the union (for intervals, the hull) of
-the \texttt{<} and \texttt{>} refinements, which equals the \texttt{!=}
-refinement, and splitting \texttt{==} gave the same states as \texttt{==} in
-every case we checked. For intervals the fixpoint could still depend on the
-order in which a widening point is reached when R1 or R2-split changes
-branches inside a loop, but this does not occur on JPAMB, and R2-strict is
-exact for intervals.
+operands of a comparison alike, whichever side and edge, so swapping operands
+or inverting a branch gives the same edge states (for intervals, up to the
+widening order inside loops, which does not differ on JPAMB); splitting \texttt{!=} gives
+the \texttt{!=} refinement, and splitting \texttt{==} gives the \texttt{==}
+states in every case we checked.

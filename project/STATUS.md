@@ -6,8 +6,7 @@ note, and keep "Next" current.
 
 Last updated: 2026-11-29 (10 p length pass)
 
-**Next:** recompile in Overleaf and check the body ends by p. 10
-(references excluded); then submit (deadline 29 Nov 2026). Presentation 6 Dec 2026.
+**Next:** submit (deadline 29 Nov 2026). Presentation 6 Dec 2026.
 
 ### Length: body <= 10 p excluding references (user, 2026-11-29)
 2026-11-29: before this pass the body ended ~2/3 down p. 12 of the 13 p
@@ -19,6 +18,12 @@ References start on p. 10 or earlier; if not, apply cut 12 via
 `experiments/paper_numbers.py`.
 2026-11-29: conclusion future work now names a guide that scores uncertainty
 in several domains (incl. the analyzer's own); same length as before.
+
+2026-11-29 (second pass): Overleaf showed ~0.45 p over; cuts applied,
+including cut 12 (no-Guards rows of `tab-rq1` removed in `paper_numbers.py`,
+result now in the §6.3 text). `paper-reviewer` (§6, §7, §9) and
+`results-checker` fixes applied. **Overleaf 2026-11-29: body ends on p. 10,
+References start on p. 11 (11 p total); no `??`, no TODO; every edit present.**
 
 ### (Superseded) Length: ACCEPTED at 13 p (user, 2026-11-28)
 2026-11-28: Overleaf gives **13 p incl. references** after cuts 1-5; the user

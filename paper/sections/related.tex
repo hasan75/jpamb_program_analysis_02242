@@ -12,16 +12,13 @@ results computed by an SMT solver. All three need a reference, whereas our
 oracle is the analyzer itself on an equivalent method.
 
 \paragraph{Metamorphic testing of analyzers}
-Interrogation testing~\citep{kaindlstorfer2024} tests eight C/C++ analyzers,
-including the abstract interpreters Clam and MOPSA: it adds, strengthens or
-weakens assertions and assumptions, partly based on which assertions the
-analyzer has already proven, and checks set inclusions between the failing
-assertions. Its transformations change the specification with a predicted
-effect, while ours preserve the method's behavior.
-Statfier~\citep{zhang2023statfier} applies semantics-preserving
-transformations to programs from the test suites of PMD, SpotBugs, Infer,
-SonarQube and CheckStyle, at warning lines and their backward slices, and
-reports a bug when the number or type of warnings changes. Both use the
+Interrogation testing~\citep{kaindlstorfer2024} adds, strengthens or weakens
+assertions, partly based on those already proven, for eight C/C++ analyzers, including the abstract
+interpreters Clam and MOPSA, and checks the predicted effect on the failing
+assertions; it changes the specification, while our rewrites preserve
+behavior. Statfier~\citep{zhang2023statfier} applies semantics-preserving
+transformations at warning lines of PMD, SpotBugs, Infer, SonarQube and
+CheckStyle and reports changed warnings. Both use the
 analyzer's own results to decide what to transform. We choose sites from a
 fixed analysis's abstract state, which also applies where the analyzer
 reports nothing, and compare this choice with random and syntax-based

@@ -358,16 +358,11 @@ def main() -> None:
         + " & ".join(f"\\texttt{{{SHORT[a]}}}" for a in ANALYZERS)
         + " & total & $p$ vs.\\ random & $\\hat{A}_{12}$ \\\\",
     ]
-    for subset in SUBSET:
+    # Only the full benchmark; the paper states the no-Guards result in the text.
+    for subset in ["all"]:
         res = stats["subsets"][subset]
         r = res["50%"]
         rows.append("\\midrule")
-        rows.append(
-            f"\\multicolumn{{{len(ANALYZERS) + 4}}}{{@{{}}l}}{{\\emph{{"
-            f"{'all' if subset == 'all' else 'without Guards'}: "
-            f"{res['eligible']} sites, $N={r['N']}$, pool "
-            f"{res['pool'][TOTAL]}}}}} \\\\"
-        )
         tests = {
             t["strategy"]: t
             for t in r["tests"]
