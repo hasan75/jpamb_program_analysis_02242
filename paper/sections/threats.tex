@@ -1,38 +1,32 @@
-% 7 Threats to Validity (~0.4 p). Internal, construct, conclusion, external.
+% 7 Threats to Validity (~0.35 p). Internal, construct, conclusion, external.
 \section{Threats to Validity}
 \label{sec:threats}
 
-\paragraph{Internal validity}
+\paragraph{Internal and conclusion validity}
 A wrong rewrite could create a spurious inconsistency. Each rule has an
 equivalence argument and a syntactic precondition, and every variant passed
-testing; this is evidence, not a proof, and \cref{sec:rq3} gives its limits
-(coordinated values in several parameters, unmeasured conditions). Methods with
-non-integer parameters are tested only on their case inputs and simple array
-and random-object inputs. For \texttt{static-interval}, the guide and the
-analyzer under test coincide, and all three share one implementation, so the
-guide knows exactly where they give up; sharing code could only favor
-\texttt{guided}, which nevertheless found fewer inconsistencies.
+testing; this is evidence, not a proof, and \cref{sec:rq3} gives its limits.
+Methods with non-integer parameters are tested only on their case inputs and
+simple array and random-object inputs. The guide and \texttt{static-interval}
+coincide, and all three analyzers share one implementation, which could only
+favor \texttt{guided}. The tests compare \NumSeeds{} runs per strategy whose
+orders differ only by the seed over a fixed pool of \Pool{} inconsistencies,
+with many ties; the $p$-values describe these runs, and the guided results are
+largely fixed by construction (\cref{sec:rq1}).
 
 \paragraph{Construct validity}
 A distinct inconsistency (\cref{sec:inconsistency}) counts the same change of
 outcome set by the same rule in one method once, which may merge different
 causes or split one cause over several methods. The per-line uncertainty
-flag and the always uncertain array accesses (\cref{sec:setup}) make
-\texttt{guided-strict} partly syntactic, and it and \texttt{settled} were
-defined after seeing the data, so neither is evidence for the technique. Time
-budgets are not reported (\cref{sec:rq2}).
-
-\paragraph{Conclusion validity}
-The tests compare \NumSeeds{} runs per strategy whose orders differ only by
-the seed over a fixed pool of \Pool{} inconsistencies, with many ties; the
-$p$-values describe these runs, and the guided results are largely fixed by
-construction (\cref{sec:rq1}).
+flag and the always uncertain array accesses (\cref{sec:sites}) make
+\texttt{guided-strict} partly syntactic; \texttt{guided-strict} was defined
+after counting candidates and \texttt{settled} after seeing the pool, so
+neither is evidence for the technique.
 
 \paragraph{External validity}
 JPAMB consists of micro-benchmarks, the rules cover only \texttt{int}
 comparisons, and the three analyzers come from one code base; other analyzers
-and programs may contain more inconsistencies. The \texttt{Guards} cases were
-written by us, the authors of the technique, but the RQ1 answer holds without
-them (\cref{sec:rq1}). Loop
+and programs may contain more inconsistencies. We wrote the \texttt{Guards}
+cases ourselves, but the RQ1 answer holds without them (\cref{sec:rq1}). Loop
 reshaping (\texttt{while} to \texttt{if} with \texttt{do}-\texttt{while}) is
 not among the rules, so effects of loop shape on widening are not covered.

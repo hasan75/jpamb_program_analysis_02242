@@ -4,12 +4,23 @@ Checklist of the build steps in `WORKFLOW.md` §3 (order from `DECISIONS.md` D9)
 Claude updates this at the end of every session: tick what's done, add a short
 note, and keep "Next" current.
 
-Last updated: 2026-11-28 (P5 length)
+Last updated: 2026-11-29 (10 p length pass)
 
-**Next:** P5 final checks only (`results-checker`, `paper-reviewer`) if the
-user asks; the paper text is otherwise final. Length is settled: no more cuts.
+**Next:** recompile in Overleaf and check the body ends by p. 10
+(references excluded); then submit (deadline 29 Nov 2026). Presentation 6 Dec 2026.
 
-### Length: ACCEPTED at 13 p (user, 2026-11-28)
+### Length: body <= 10 p excluding references (user, 2026-11-29)
+2026-11-29: before this pass the body ended ~2/3 down p. 12 of the 13 p
+Overleaf PDF (~11.65 p). Cut ~1,000 words (5,509 words in `sections/` now)
+and `tab:analyzers` (now one sentence in §2.3); `rabin2021` no longer cited;
+cuts 6-11 below applied, cut 12 (no-Guards block of `tab:rq1`) kept in
+reserve. Estimated ~2.0 p saved. **Recompile in Overleaf to confirm**
+References start on p. 10 or earlier; if not, apply cut 12 via
+`experiments/paper_numbers.py`.
+2026-11-29: conclusion future work now names a guide that scores uncertainty
+in several domains (incl. the analyzer's own); same length as before.
+
+### (Superseded) Length: ACCEPTED at 13 p (user, 2026-11-28)
 2026-11-28: Overleaf gives **13 p incl. references** after cuts 1-5; the user
 accepts this length. No further cuts; cuts 6-12 below are not applied.
 Overleaf 2026-11-25: **13 p incl. references**, without a contribution table.
@@ -260,7 +271,7 @@ termination argument, or §3 (rubric rows).
     construct, conclusion, external) drafted, reviewed (major revisions) and
     revised; §1 Introduction complete. `results-checker` run on the whole
     paper. Open: Abstract, Conclusion.
-- [ ] **P5. Final pass** (`paper-reviewer` + `results-checker`, no `\todo{}`)
+- [x] **P5. Final pass** (`paper-reviewer` + `results-checker`, no `\todo{}`)
   - 2026-11-28: length done: 13 p incl. references in Overleaf, accepted by
     the user (D3); no `\todo` left. Not yet run: final `results-checker` and
     `paper-reviewer` pass on the whole paper (the user does these).
@@ -276,6 +287,23 @@ termination argument, or §3 (rubric rows).
     in the abstract and §4 (sites, precondition, R1, budget, validation,
     inputs). Same meaning, same length. Passives where the doer does not
     matter ("ties are broken") are kept.
+  - 2026-11-29: final Overleaf PDF checked: 13 p, no undefined references,
+    citations or TODOs, all edits present; every generated number used in the
+    paper appears in the PDF, and rerunning `experiments/paper_numbers.py`
+    leaves `paper/generated/` unchanged.
+  - 2026-11-29: final `results-checker` (all numbers traced, `paper/generated/`
+    current) and `paper-reviewer` (ready after fixes) run on the whole paper.
+    Applied all their fixes, same length: E1-E8 (three sites per condition,
+    "may reach line 138", conclusion "not only", "occur only at settled
+    sites", guided-strict/settled timing, strict-candidate definition matches
+    `selection.py`, `\cref{sec:sites}` in Threats, join rule matches
+    `sites.py`), C1-C6 (hypothesis "more inconsistencies within the same
+    rewrite budget" in intro and conclusion, guide named once, planned tests
+    named, two vague "it", Background last sentence), M1-M3 (active voice,
+    "distinct"). D17 p-value corrected.
+  - 2026-11-29: recompiled in Overleaf: 13 p, no undefined references; a word
+    diff against the previous PDF shows exactly these edits and nothing else.
+    P5 done; the paper is final.
 
 ## Open questions
 

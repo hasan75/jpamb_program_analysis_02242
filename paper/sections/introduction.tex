@@ -30,13 +30,12 @@ int f(int x) {
 \end{minipage}
 
 \noindent
-An imprecise analyzer may nevertheless warn about a division by zero in one of
-them and not in the other. Such a discrepancy need not be unsound; it shows that
-the analyzer's over-approximation depends on the form of the code, which
-developers experience as warnings that appear or disappear after a harmless
-refactoring; real Java analyzers do change their warnings under such
-transformations~\citep{zhang2023statfier}. Rewriting a program in a semantics-preserving way and comparing
-the analyzer's answers is a metamorphic test that needs no ground truth.
+An imprecise analyzer may nevertheless warn about a division by zero in only
+one of them. Such a discrepancy need not be unsound, but developers see it as
+warnings that change after a harmless refactoring, and real Java analyzers do
+change their warnings under such transformations~\citep{zhang2023statfier}.
+Rewriting a program without changing its behavior and comparing the
+analyzer's answers is a metamorphic test that needs no ground truth.
 
 \paragraph{Gap}
 Most techniques for testing static analyzers compare against a reference:
@@ -45,43 +44,37 @@ solver~\citep{klinger2019,cuoq2012,taneja2020}. Metamorphic testing needs
 none~\citep{chen2018}, and equivalence-preserving transformations have exposed
 compiler bugs~\citep{le2014emi,donaldson2017}, but where to rewrite for an
 analyzer that predicts outcomes is open. Statfier~\citep{zhang2023statfier}
-transforms code at warning lines, which such an analyzer does not report;
-interrogation testing~\citep{kaindlstorfer2024} changes assertions on purpose
-instead of preserving behavior. Earlier DTU work renamed identifiers to test an
-LLM and Infer~\citep{chand2024}, which leaves the bytecode instructions that
-our analyzers read unchanged, and used abstract states to guide a fuzzer on
-JPAMB~\citep{domingues2025}, but an analyzer's prediction for a method does not
-depend on runtime inputs. No existing technique therefore says where to place
-a behavior-preserving rewrite for such analyzers (\cref{sec:related}).
+transforms code at warning lines, which such an analyzer does not report, and
+interrogation testing~\citep{kaindlstorfer2024} changes assertions instead of
+preserving behavior. Earlier DTU work renamed identifiers, which leaves the
+bytecode instructions our analyzers read unchanged~\citep{chand2024}, or used
+abstract states to guide a fuzzer over runtime inputs, which cannot change a
+static analyzer's answer~\citep{domingues2025}.
 
 \paragraph{Innovation}
 In this paper, we test the hypothesis that \emph{the abstract state computed by
-a fixed interval analysis selects semantics-preserving rewrite sites that reveal
-inconsistencies in a static analyzer more efficiently than random or
-syntax-based selection}. The
-intuition is that a rewrite can only change an answer where the analyzer's
-precision depends on the form of the code. Where a fixed interval analysis,
-the \emph{guide}, already decides a branch, a rewritten condition should be
-decided the same way; where the guide is uncertain, the analyzer may be too.
-We therefore mark sites as \emph{uncertain} from the guide's abstract state and
-spend a fixed rewrite budget on them first (\cref{fig:pipeline}). The guide's abstract states, not an
-analyzer's reported warnings, mark the sites, so the approach applies to
-analyzers that predict sets of outcomes rather than lists of warnings.
+a fixed interval analysis, the guide, selects semantics-preserving rewrite sites
+that reveal more inconsistencies in a static analyzer within the same rewrite
+budget than random or syntax-based selection}. A rewrite can only change an
+answer where the analyzer's precision depends on the form of the code. Where
+the \emph{guide} already decides a branch, a rewritten condition should be
+decided the same way; where it is uncertain, the analyzer may be too. We
+therefore mark sites as \emph{uncertain} from the guide's abstract state and
+spend a fixed rewrite budget on them first (\cref{fig:pipeline}). Since abstract
+states, not reported warnings, mark the sites, the approach applies to
+analyzers that predict sets of outcomes.
 
 \paragraph{Evaluation}
 We test three abstract interpreters for JPAMB that differ only in their integer
 domain and in whether they refine at branches, on \NumMethods{} methods with
-\NumSites{} eligible sites, and compare guided selection with random and
-syntax-based selection under the same budget over \NumSeeds{} seeds. The
-hypothesis does not hold. All \NumValid{} variants are valid, but rewriting
-every site exposes only \Pool{} distinct inconsistencies. At a budget of half the sites, guided selection finds
-\MeanGuidedHalf{} distinct inconsistencies per run (summed over the three
-analyzers), against \MeanRandomHalf{} for random selection
-(\PGuidedRandomHalf), and it also loses at a quarter of the sites and without
-the cases we added. The reason is a mismatch between guide and analyzers:
-\PoolFromSettledOnly{} of the \Pool{} inconsistencies occur at sites the guide
-settles, where the rewrite replaces a constant the sign domain abstracts
-exactly ($0$) by one it does not ($1$).
+\NumSites{} eligible sites, over \NumSeeds{} seeds. The hypothesis does not
+hold. All \NumValid{} variants are valid, but rewriting every site exposes only
+\Pool{} distinct inconsistencies. At a budget of half the sites, guided
+selection finds \MeanGuidedHalf{} per run (summed over analyzers), against \MeanRandomHalf{} for random
+selection (\PGuidedRandomHalf). The reason is a mismatch between guide and
+analyzers: \PoolFromSettledOnly{} of the \Pool{} inconsistencies occur only at
+sites the guide settles, where the sign domain abstracts the rewritten constant
+coarsely.
 
 \paragraph{Contributions}
 \begin{enumerate}
@@ -92,9 +85,7 @@ exactly ($0$) by one it does not ($1$).
     (\cref{sec:rules,sec:validation,sec:rq3}).
   \item A controlled comparison of guided, random and syntax-based selection
     under one budget on three analyzers, with a negative result and its
-    explanation: a guide should model how the analyzer under test abstracts
-    constants, not only where the program is undecided
-    (\cref{sec:rq1,sec:findings}).
+    explanation (\cref{sec:rq1,sec:findings}).
   \item \NumGuardsMethods{} new JPAMB methods with \NumGuardsCases{} annotated
     cases on integer guards (\cref{sec:setup}).
 \end{enumerate}

@@ -34,9 +34,9 @@ items, and treat the loop rule (D6.3) and the time budget (D11) as extras.
 ### D3. Deadline and length
 **DECIDED.** Paper deadline 29 Nov 2026 (fixed). Presentation 6 Dec 2026.
 Paper length 10–11 pages (acmart `acmsmall`, as in the proposal), **including
-references and any appendix**. Revised 2026-11-28 (user): the final length of
-**13 pages including references** (Overleaf, after cuts 1–5 in `STATUS.md`)
-is accepted; no further cuts.
+references and any appendix**. Revised 2026-11-29 (user, replaces the 2026-11-28 acceptance of 13 p):
+**the body must fit in 10 pages, references excluded** (there is no
+contribution table). See the length section in `STATUS.md`.
 
 ### D4. Build environment
 **DECIDED.** Docker, for `uv run jpamb build`.
@@ -227,7 +227,7 @@ domain abstracts `0` to `{0}` but `1` to `{+}`, so `{+} > 0` is decided and
 change the outcome: a site the precise guide settles can still be undecided
 for a coarser analyzer once the constant changes. Consequence (user decision):
 RQ1 is reported as pre-registered (guided and guided-strict find fewer than
-random and syntax, p <= 0.002), the post-hoc `settled` strategy (D15) is
+random and syntax; largest planned p = 0.00205, below the Bonferroni threshold 0.05/14 = 0.0036), the post-hoc `settled` strategy (D15) is
 reported separately, and the paper explains the mechanism with a case study.
 
 ### D11. Experiment parameters

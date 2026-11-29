@@ -28,10 +28,10 @@ branch has one possible direction, and line 139 is settled
 The site finder finds \OverviewNumSites{} eligible sites in the method: branch
 inversion of the \texttt{if} (R1), mirrored comparisons (R2-swap) for all
 three comparisons, and strict/non-strict rewrites (R2-strict) of the two
-comparisons with a literal (\cref{sec:rules}). Each site gives one variant,
-and each variant compiles and agrees with the original on every synthesized
-input; evaluated at method entry, every rewritten condition takes both values
-on these inputs (\cref{sec:validation}).
+comparisons with a literal (\cref{sec:rules}). Each site gives one variant;
+each compiles and agrees with the original on every synthesized input, on
+which every rewritten condition takes both values at method entry
+(\cref{sec:validation}).
 
 \begin{table}[t]
 \caption{The worked example: predicted outcome sets of the original and of
@@ -60,5 +60,5 @@ method, rule and change, the two variants count as one distinct inconsistency
 \paragraph{Selection}
 A strategy chooses which of the \NumSites{} sites to rewrite within a budget
 (\cref{sec:selection}). The guided strategy rewrites uncertain sites first, so
-it reaches line 138 but not line 139, although line 139 gives the same
+it may reach line 138 but never line 139, although line 139 gives the same
 inconsistency; \cref{sec:findings} shows that this is typical on JPAMB.
