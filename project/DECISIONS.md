@@ -8,7 +8,7 @@ Status values: **DECIDED** (final), **PROVISIONAL** (Claude's recommended
 default, in use until the user confirms or changes it), **PENDING** (open,
 do not build anything that depends on it).
 
-Last updated: 2026-11-28
+Last updated: 2026-12-06
 
 ---
 
@@ -24,7 +24,15 @@ No contribution table in the paper (decided by the group). Build on branch
 `project/metamorphic-isolated` only; do not read or merge other branches.
 
 ### D2. Grading scope / contribution rows claimed
-**PENDING.** Will be given later. Until then, follow the full scope of
+**DECIDED (user, 2026-12-06).** Contribution table on the Project Overview Sheet
+(`presentation/02242_Contribution_Table_2026/main.tex`), 65 points:
+ISY 10 (Abdullah 5, Aunoy 5), NCR 10 (Abdullah 4, Hasan 6), NTS 10 (Afonso 7,
+Aunoy 3), EST 5 (Abdullah 2, Aunoy 3), PWP 10 (2/3/2/3), PEX 4 (Hasan 2, Afonso 2),
+PDI 3 (Hasan), PRW 10 (Abdullah 3, Afonso 6, Aunoy 1), PMG 3 (Hasan 2, Aunoy 1).
+Totals: Abdullah 16, Hasan 16, Afonso 17, Aunoy 16; suggested grade 10 for everyone.
+EXB is not claimed: Guards was not accepted into JPAMB before 16 Nov.
+Per-person study guides are in the same folder.
+Earlier note: follow the full scope of
 `proposal/main.tex`, but build in the order of D9 so that cuts are easy.
 Professor's final feedback on the proposal's evaluation (2026-11-23): "The scope
 is not too ambitious, but should be enough." So deliver the full proposed scope
